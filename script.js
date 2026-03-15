@@ -17,20 +17,15 @@ function logEvent(text, type = 'sync') {
 }
 
 async function fetchWeather(city) {
-    eventLog.innerHTML = ""; // Clear log for new search
-    
-    // 1. Synchronous Execution
+    eventLog.innerHTML = ""; 
     logEvent("Sync Start", "sync");
     
     try {
         logEvent("[ASYNC] Start fetching", "async");
-        
-        // 2. Schedule a Macrotask
         setTimeout(() => {
             logEvent("setTimeout (Macrotask)", "macro");
         }, 0);
 
-        // 3. Schedule a Microtask
         Promise.resolve().then(() => {
             logEvent("Promise.then (Microtask)", "micro");
         });
@@ -49,7 +44,6 @@ async function fetchWeather(city) {
         logEvent(`Error: ${err.message}`, "sync");
     }
 
-    // 4. End of Synchronous block
     logEvent("Sync End", "sync");
 }
 
@@ -62,12 +56,10 @@ function displayWeather(data) {
         <div class="row"><span>Wind</span><span class="val">${data.wind.speed} m/s</span></div>
     `;
 }
-
 searchBtn.addEventListener("click", () => {
     const city = cityInput.value.trim();
     if(city) fetchWeather(city);
 });
-
 function saveToHistory(city) {
     let history = JSON.parse(localStorage.getItem("weatherHistory")) || [];
     if(!history.includes(city)) {
@@ -76,7 +68,6 @@ function saveToHistory(city) {
         displayHistory();
     }
 }
-
 function displayHistory() {
     let history = JSON.parse(localStorage.getItem("weatherHistory")) || [];
     searchHistory.innerHTML = "";
@@ -87,6 +78,4 @@ function displayHistory() {
         searchHistory.appendChild(span);
     });
 }
-
-// Initialize
 displayHistory();
